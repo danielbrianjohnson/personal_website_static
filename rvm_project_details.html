@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoLo Earth Ventures Investment Platform - Dan Johnson Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        volo: {
+                            50: '#fdfbf5',
+                            100: '#f9f5e8',
+                            200: '#f0e8cc',
+                            300: '#e4d5a3',
+                            400: '#d5be75',
+                            500: '#c8a654',
+                            600: '#b89348',
+                            700: '#9a7b3d',
+                            800: '#7f6537',
+                            900: '#6a5430',
+                            950: '#3d2f18'
+                        },
+                        forest: {
+                            50: '#f0f4f1',
+                            100: '#dce7de',
+                            200: '#bbd0bf',
+                            300: '#93b199',
+                            400: '#6d9174',
+                            500: '#52755a',
+                            600: '#416433',
+                            700: '#34502a',
+                            800: '#2c4023',
+                            900: '#25351e',
+                            950: '#131c0f'
+                        },
+                        sky: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#CEE1E9',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#172554'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .hover\:scale-105:hover {
+            transform: scale(1.05);
+        }
+        
+        .hover\:-translate-y-1:hover {
+            transform: translateY(-0.25rem);
+        }
+        
+        .hover\:shadow-lg:hover {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        
+        .hover\:shadow-xl:hover {
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .bg-gradient-volo {
+            background: linear-gradient(135deg, #416433 0%, #2c4023 100%);
+        }
+        
+        .hero-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(65, 100, 51, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(44, 64, 35, 0.1) 0%, transparent 50%);
+        }
+
+        @keyframes leaf-float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-8px) rotate(3deg); }
+            50% { transform: translateY(-4px) rotate(-2deg); }
+            75% { transform: translateY(-12px) rotate(5deg); }
+        }
+
+        .leaf-animation {
+            animation: leaf-float 8s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-volo-50 to-sky-100">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="/">
+                    <div class="text-xl font-bold text-slate-900 bg-gradient-to-r from-forest-700 to-forest-500 bg-clip-text text-transparent">
+                        DJ
+                    </div>
+                </a>
+                <div class="flex space-x-4">
+                    <a href="/#projects" class="inline-flex items-center px-4 py-2 text-sm font-medium text-forest-700 hover:bg-forest-50 rounded-md transition-colors">
+                        <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                        </svg>
+                        Back to Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-volo relative overflow-hidden">
+        <div class="absolute inset-0 hero-pattern"></div>
+        <div class="absolute inset-0 bg-black/20"></div>
+        
+        <!-- Animated floating elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-3 h-3 bg-sky-200/70 rounded-full animate-pulse leaf-animation"></div>
+            <div class="absolute top-1/3 right-1/3 w-2 h-2 bg-volo-100/50 rounded-full animate-pulse leaf-animation" style="animation-delay: 1.5s;"></div>
+            <div class="absolute bottom-1/4 left-1/3 w-3 h-3 bg-sky-200/70 rounded-full animate-pulse leaf-animation" style="animation-delay: 3s;"></div>
+            <div class="absolute top-2/3 right-1/4 w-2 h-2 bg-volo-100/50 rounded-full animate-pulse leaf-animation" style="animation-delay: 4.5s;"></div>
+            <!-- Leaf icon -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 leaf-animation">
+                <svg class="w-16 h-16 text-white/30" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center text-white mb-12">
+                <div class="inline-flex items-center px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium mb-4">
+                    <span class="w-2 h-2 bg-sky-300 rounded-full mr-2"></span>
+                    <span>Live Platform</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white to-volo-100 bg-clip-text text-transparent">
+                    VoLo Earth Ventures Investment Platform
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-sky-100 mb-8 font-light">
+                    Private Investment Portfolio Management System
+                </p>
+                
+                <p class="text-lg text-sky-200 max-w-4xl mx-auto leading-relaxed mb-12">
+                    A sophisticated Django REST application managing a $100M+ investment portfolio with advanced financial analysis, two-factor authentication, comprehensive document management, and real-time portfolio tracking for VoLo Earth Ventures.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#" class="inline-flex items-center justify-center px-8 py-3 border-2 border-sky-200 text-sky-100 rounded-md font-medium hover:bg-forest-800/50 hover:text-white backdrop-blur-sm transition-all">
+                        <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        Private Platform
+                    </a>
+                    <a href="https://github.com/danielbrianjohnson?tab=repositories" target="_blank" class="inline-flex items-center justify-center px-8 py-3 border-2 border-sky-200 text-sky-100 rounded-md font-medium hover:bg-forest-800/50 hover:text-white backdrop-blur-sm transition-all">
+                        <svg class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                        Private Repo
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Tech Stack -->
+            <div class="flex flex-wrap justify-center gap-3">
+                <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm text-white border border-white/30">Django REST</span>
+                <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm text-white border border-white/30">Python</span>
+                <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm text-white border border-white/30">Twilio API</span>
+                <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm text-white border border-white/30">AWS</span>
+                <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm text-white border border-white/30">PostgreSQL</span>
+                <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm text-white border border-white/30">Chart.js</span>
+                <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm text-white border border-white/30">Bootstrap</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Details -->
+    <section class="py-20 bg-white relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-volo-50/50 to-transparent"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <!-- Quick Stats -->
+            <div class="grid md:grid-cols-4 gap-6 mb-20">
+                <div class="text-center p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow border border-forest-100">
+                    <svg class="h-8 w-8 text-forest-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <div class="text-2xl font-bold text-slate-900">8 months</div>
+                    <div class="text-sm text-slate-600">Timeline</div>
+                </div>
+                <div class="text-center p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow border border-forest-100">
+                    <svg class="h-8 w-8 text-forest-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                    </svg>
+                    <div class="text-2xl font-bold text-slate-900">Solo</div>
+                    <div class="text-sm text-slate-600">Developer</div>
+                </div>
+                <div class="text-center p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow border border-forest-100">
+                    <svg class="h-8 w-8 text-forest-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <div class="text-2xl font-bold text-slate-900">$100M+</div>
+                    <div class="text-sm text-slate-600">Portfolio Value</div>
+                </div>
+                <div class="text-center p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow border border-forest-100">
+                    <svg class="h-8 w-8 text-forest-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    <div class="text-2xl font-bold text-slate-900">Zero</div>
+                    <div class="text-sm text-slate-600">Security Incidents</div>
+                </div>
+            </div>
+
+            <!-- Overview -->
+            <div class="mb-20">
+                <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">Project Overview</h2>
+                <div class="bg-white rounded-lg shadow-lg p-8 border border-forest-100">
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        This private platform serves as the comprehensive investment tracking and analysis system for VoLo Earth Ventures, a venture capital firm managing over $100 million in assets. The system provides deep financial insights, portfolio management tools, secure document handling, and real-time performance analytics. Built with bank-level security requirements, the platform enables the investment team to make data-driven decisions while maintaining strict confidentiality and compliance standards.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Challenge & Solution Grid -->
+            <div class="grid lg:grid-cols-2 gap-12 mb-20">
+                <!-- Challenges -->
+                <div class="bg-white rounded-lg shadow-lg p-8 border border-forest-100">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6 flex items-center">
+                        <svg class="h-6 w-6 text-red-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.268 15.5c-.77.833.192 2.5 1.732 2.5z"/>
+                        </svg>
+                        Key Challenges
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-red-400 rounded-full mt-2 flex-shrink-0"></div>
+                            <span class="text-slate-600">Handling sensitive financial data requiring bank-level security and strict confidentiality protocols</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-red-400 rounded-full mt-2 flex-shrink-0"></div>
+                            <span class="text-slate-600">Creating complex financial analysis and reporting tools for investment decision-making</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-red-400 rounded-full mt-2 flex-shrink-0"></div>
+                            <span class="text-slate-600">Implementing real-time portfolio tracking and performance metrics across diverse investment types</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-red-400 rounded-full mt-2 flex-shrink-0"></div>
+                            <span class="text-slate-600">Building secure document management with version control and audit trails for compliance</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Solutions -->
+                <div class="bg-white rounded-lg shadow-lg p-8 border border-forest-100">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6 flex items-center">
+                        <svg class="h-6 w-6 text-forest-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                        </svg>
+                        Solutions Implemented
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <svg class="h-5 w-5 text-forest-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-600">Implemented two-factor authentication via Twilio SMS and encrypted data storage with advanced security protocols</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <svg class="h-5 w-5 text-forest-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-600">Built custom financial analysis algorithms with interactive Chart.js visualizations for portfolio insights</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <svg class="h-5 w-5 text-forest-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-600">Created real-time dashboard with live market data integration and automated performance calculations</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <svg class="h-5 w-5 text-forest-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-600">Developed secure document locking system with comprehensive audit trails for regulatory compliance</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Results & Impact -->
+            <div class="mb-20">
+                <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">Results & Impact</h2>
+                <div class="bg-white rounded-lg shadow-lg p-8 border border-forest-100">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 bg-forest-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="h-6 w-6 text-forest-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-900">Enhanced Decision Making</h4>
+                                    <p class="text-slate-600">Improved investment decision-making with real-time analytics and comprehensive reporting</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Features -->
+            <div class="mb-20">
+                <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">Key Features</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg shadow-lg p-6 border border-forest-100 hover:shadow-xl transition-shadow">
+                        <div class="w-12 h-12 bg-forest-100 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="h-6 w-6 text-forest-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-slate-900 mb-2">Real-Time Portfolio Tracking</h4>
+                        <p class="text-slate-600 text-sm">Live performance monitoring with automated calculations and market data integration</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg p-6 border border-forest-100 hover:shadow-xl transition-shadow">
+                        <div class="w-12 h-12 bg-forest-100 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="h-6 w-6 text-forest-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 012 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H9a2 2 0 01-2-2V7z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-slate-900 mb-2">Advanced Financial Analytics</h4>
+                        <p class="text-slate-600 text-sm">Custom algorithms with interactive Chart.js visualizations for comprehensive portfolio insights</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg p-6 border border-forest-100 hover:shadow-xl transition-shadow">
+                        <div class="w-12 h-12 bg-forest-100 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="h-6 w-6 text-forest-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-slate-900 mb-2">Two-Factor Authentication</h4>
+                        <p class="text-slate-600 text-sm">Bank-level security with SMS verification via Twilio API for secure access</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg p-6 border border-forest-100 hover:shadow-xl transition-shadow">
+                        <div class="w-12 h-12 bg-forest-100 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="h-6 w-6 text-forest-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-slate-900 mb-2">Document Management</h4>
+                        <p class="text-slate-600 text-sm">Secure document locking system with version control and comprehensive audit trails</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg p-6 border border-forest-100 hover:shadow-xl transition-shadow">
+                        <div class="w-12 h-12 bg-forest-100 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="h-6 w-6 text-forest-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-slate-900 mb-2">Automated Compliance Reporting</h4>
+                        <p class="text-slate-600 text-sm">Comprehensive reporting tools for regulatory compliance and stakeholder updates</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg p-6 border border-forest-100 hover:shadow-xl transition-shadow">
+                        <div class="w-12 h-12 bg-forest-100 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="h-6 w-6 text-forest-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-slate-900 mb-2">ESG Investment Tracking</h4>
+                        <p class="text-slate-600 text-sm">Specialized tools for tracking environmental and social impact investments</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Architecture -->
+            <div class="mb-20">
+                <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">Technical Architecture</h2>
+                <div class="bg-white rounded-lg shadow-lg p-8 border border-forest-100">
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-forest-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="h-8 w-8 text-forest-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-semibold text-slate-900 mb-2">Frontend</h4>
+                            <p class="text-slate-600 text-sm">Responsive Bootstrap UI with Chart.js for interactive financial visualizations</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-forest-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="h-8 w-8 text-forest-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-semibold text-slate-900 mb-2">Backend</h4>
+                            <p class="text-slate-600 text-sm">Django REST Framework with custom financial algorithms, hosted on AWS for scalability and security</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-forest-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="h-8 w-8 text-forest-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-semibold text-slate-900 mb-2">Database</h4>
+                            <p class="text-slate-600 text-sm">PostgreSQL with encrypted storage for sensitive financial data and complex investment queries</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-br from-forest-900 to-forest-700 text-white relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute top-20 left-10 w-32 h-32 bg-sky-200/10 rounded-full blur-xl"></div>
+            <div class="absolute bottom-20 right-10 w-40 h-40 bg-volo-100/10 rounded-full blur-xl"></div>
+        </div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                Interested in Similar Work?
+            </h2>
+            <p class="text-xl text-sky-100 mb-12 max-w-2xl mx-auto">
+                I'd love to discuss how I can help bring your next project to life with the same level of expertise and attention to detail.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="mailto:daniel.brian.johnson@gmail.com" 
+                   class="inline-flex items-center justify-center px-8 py-3 bg-white text-forest-900 rounded-md font-medium hover:bg-volo-50 shadow-lg hover:shadow-xl transition-all">
+                    <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    Get In Touch
+                </a>
+                <a href="/#projects"
+                   class="inline-flex items-center justify-center px-8 py-3 border-2 border-sky-200 text-sky-100 rounded-md font-medium hover:bg-forest-800/50 hover:text-white backdrop-blur-sm transition-all">
+                  <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0l-4-4m4 4l-4 4" />
+                  </svg>
+                  View More Projects
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-forest-950 text-sky-200 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                   <p class="text-lg">&copy; 2025 Dan Johnson.</p>
+                    <p class="text-sm text-sky-300/60">If the year's off, I forgot to update it ¯\_(ツ)_/¯</p>
+                </div>
+                <div class="flex flex-col md:flex-row md:space-x-8 text-center md:text-left space-y-2 md:space-y-0">
+                    <a href="mailto:daniel.brian.johnson@gmail.com" class="hover:text-white transition-colors">daniel.brian.johnson@gmail.com</a>
+                    <a href="assets/resumes/Dan_Johnson_Resume.pdf" download="Dan_Johnson_Resume.pdf" class="hover:text-white transition-colors">
+                        Download Resume
+                    </a>                
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigate back to main portfolio
+        function goBack() {
+            if (document.referrer && document.referrer.includes(window.location.origin)) {
+                window.history.back();
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add any initialization code here
+        });
+    </script>
+</body>
+</html>
+                                

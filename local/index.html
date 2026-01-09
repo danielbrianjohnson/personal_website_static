@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Web + Visibility - Dan Johnson</title>
+    <meta name="description" content="Fixed-scope web packages for LA/WeHo businesses. Fast turnaround, mobile-first, Google Business Profile optimization.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22'
+                        },
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body id="top" class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="/">
+                    <div class="text-xl font-bold text-slate-900 bg-gradient-to-r from-emerald-700 to-emerald-500 bg-clip-text text-transparent">
+                        DJ
+                    </div>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/#about" class="text-slate-700 hover:text-emerald-700 transition-colors relative group">
+                        About
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="/local/" class="text-slate-700 hover:text-emerald-700 transition-colors relative group">
+                        Local Web Services
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="/#experience" class="text-slate-700 hover:text-emerald-700 transition-colors relative group">
+                        Experience
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="/#projects" class="text-slate-700 hover:text-emerald-700 transition-colors relative group">
+                        Projects
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="/#skills" class="text-slate-700 hover:text-emerald-700 transition-colors relative group">
+                        Skills
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="/#contact" class="text-slate-700 hover:text-emerald-700 transition-colors relative group">
+                        Contact
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all group-hover:w-full"></span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="https://www.linkedin.com/in/danbjohnsonn/" target="_blank" rel="noopener noreferrer" 
+                       class="hidden md:inline-flex items-center justify-center w-10 h-10 rounded-md hover:bg-emerald-50 hover:text-emerald-700 transition-colors">
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/danielbrianjohnson" target="_blank" rel="noopener noreferrer" 
+                       class="hidden md:inline-flex items-center justify-center w-10 h-10 rounded-md hover:bg-emerald-50 hover:text-emerald-700 transition-colors">
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <button onclick="toggleMobileMenu()" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden text-slate-700 hover:text-emerald-700">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-slate-200 mt-2">
+                <div class="flex flex-col space-y-3 pt-4">
+                    <a href="/#about" onclick="closeMobileMenu()" class="text-slate-700 hover:text-emerald-700 transition-colors px-2 py-1">About</a>
+                    <a href="/local/" onclick="closeMobileMenu()" class="text-slate-700 hover:text-emerald-700 transition-colors px-2 py-1">Local Web Services</a>
+                    <a href="/#experience" onclick="closeMobileMenu()" class="text-slate-700 hover:text-emerald-700 transition-colors px-2 py-1">Experience</a>
+                    <a href="/#projects" onclick="closeMobileMenu()" class="text-slate-700 hover:text-emerald-700 transition-colors px-2 py-1">Projects</a>
+                    <a href="/#skills" onclick="closeMobileMenu()" class="text-slate-700 hover:text-emerald-700 transition-colors px-2 py-1">Skills</a>
+                    <a href="/#contact" onclick="closeMobileMenu()" class="text-slate-700 hover:text-emerald-700 transition-colors px-2 py-1">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center px-3 py-1 bg-emerald-50 border border-emerald-200 rounded-full text-sm font-medium text-emerald-700 mb-6">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full mr-2"></span>
+                Serving LA & West Hollywood
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-bold text-slate-900 mb-6">
+                Local Web + Visibility Packages
+            </h1>
+            
+            <p class="text-xl text-slate-600 mb-8 leading-relaxed">
+                Fixed-scope websites and Google Business Profile optimization for local businesses. Fast turnaround, no surprises, mobile-first.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                <a href="#packages" class="inline-flex items-center justify-center px-8 py-3 bg-emerald-600 text-white rounded-md font-medium hover:bg-emerald-700 shadow-lg hover:shadow-xl transition-all">
+                    View Packages
+                </a>
+                <a href="tel:+17329797131" class="inline-flex items-center justify-center px-8 py-3 border-2 border-emerald-600 text-emerald-700 rounded-md font-medium hover:bg-emerald-50 transition-all">
+                    <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                    Call/Text
+                </a>
+            </div>
+
+            <!-- Value Props -->
+            <div class="grid md:grid-cols-4 gap-6 text-center">
+                <div class="bg-white rounded-lg p-6 border border-slate-200">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                        <svg class="h-6 w-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Fast Turnaround</h3>
+                    <p class="text-sm text-slate-600">Most sites live in ~1-2 weeks</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 border border-slate-200">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                        <svg class="h-6 w-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Fixed Scope</h3>
+                    <p class="text-sm text-slate-600">Know your price up front</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 border border-slate-200">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                        <svg class="h-6 w-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Google Business Profile Optimization</h3>
+                    <p class="text-sm text-slate-600">Show up on Google Maps and local searches</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 border border-slate-200">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-4 mx-auto">
+                        <svg class="h-6 w-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Mobile First</h3>
+                    <p class="text-sm text-slate-600">Looks great on every device</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-16 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Choose Your Package</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">Pick what fits your business. Upgrade anytime.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Starter Package -->
+                <div class="bg-slate-50 rounded-lg border-2 border-slate-200 p-8 hover:border-emerald-500 hover:shadow-xl transition-all">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Starter</h3>
+                        <div class="text-sm text-slate-600 mb-4">Perfect for new businesses</div>
+                        <div class="text-4xl font-bold text-slate-900 mb-2">
+                            $1,200
+                        </div>
+                        <div class="text-sm text-slate-500">One-time setup</div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">1-5 page Wix or WordPress site</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Google Business Profile optimization (so nearby customers can find you)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Basic local SEO setup</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Mobile-responsive design</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Contact form setup</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Typically ~1-2 weeks (depends on content readiness)</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="openContactForm('starter')" class="w-full py-3 bg-emerald-600 text-white rounded-md font-medium hover:bg-emerald-700 transition-colors">
+                        Get Started
+                    </button>
+                    <div class="text-center mt-3">
+                        <!-- TODO: Replace with Stripe payment link when ready -->
+                        <a href="#contact" class="text-sm text-emerald-600 hover:text-emerald-700">Get a deposit link</a>
+                        <p class="text-xs text-slate-500 mt-1">Deposit link sent after we confirm scope.</p>
+                    </div>
+                </div>
+
+                <!-- Growth Package -->
+                <div class="bg-emerald-50 rounded-lg border-2 border-emerald-600 p-8 relative hover:shadow-xl transition-all">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-emerald-600 text-white px-4 py-1 rounded-full text-sm font-medium">Most Popular</span>
+                    </div>
+                    
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Growth</h3>
+                        <div class="text-sm text-slate-600 mb-4">For selling online</div>
+                        <div class="text-4xl font-bold text-slate-900 mb-2">
+                            $2,500
+                        </div>
+                        <div class="text-sm text-slate-500">One-time setup</div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Shopify or WooCommerce store</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Product catalog setup (up to 50 items, 50+ quoted separately)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Payment processing integration</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Google Analytics setup</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Advanced local SEO</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Google Business Profile optimization (show up on Google Maps)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Typically ~2-3 weeks (depends on content readiness)</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="openContactForm('growth')" class="w-full py-3 bg-emerald-600 text-white rounded-md font-medium hover:bg-emerald-700 transition-colors">
+                        Get Started
+                    </button>
+                    <div class="text-center mt-3">
+                        <!-- TODO: Replace with Stripe payment link when ready -->
+                        <a href="#contact" class="text-sm text-emerald-600 hover:text-emerald-700">Get a deposit link</a>
+                        <p class="text-xs text-slate-500 mt-1">Deposit link sent after we confirm scope.</p>
+                    </div>
+                </div>
+
+                <!-- Custom Package -->
+                <div class="bg-slate-50 rounded-lg border-2 border-slate-200 p-8 hover:border-emerald-500 hover:shadow-xl transition-all">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Custom</h3>
+                        <div class="text-sm text-slate-600 mb-4">For specific needs</div>
+                        <div class="text-4xl font-bold text-slate-900 mb-2">
+                            Custom
+                        </div>
+                        <div class="text-sm text-slate-500">Let's discuss scope</div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Django or React application</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Custom integrations</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Advanced features</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Scoped project plan</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Full code ownership</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-5 w-5 text-emerald-600 mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-700">Selective availability</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="openContactForm('custom')" class="w-full py-3 bg-slate-700 text-white rounded-md font-medium hover:bg-slate-800 transition-colors">
+                        Let's Talk
+                    </button>
+                    <div class="text-center mt-3">
+                        <span class="text-sm text-slate-500">Requires scope discussion</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-16 px-4 bg-gradient-to-br from-slate-50 to-slate-100">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">How It Works</h2>
+                <p class="text-lg text-slate-600">Simple process, fast results</p>
+            </div>
+
+            <div class="space-y-6">
+                <div class="flex gap-6 items-start">
+                    <div class="flex-shrink-0 w-12 h-12 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                        1
+                    </div>
+                    <div class="bg-white rounded-lg p-6 flex-1 border border-slate-200">
+                        <h3 class="font-semibold text-slate-900 mb-2">Choose your package</h3>
+                        <p class="text-slate-600">Pick Starter, Growth, or Custom based on what you need. Not sure? Call or text and we'll figure it out together.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-6 items-start">
+                    <div class="flex-shrink-0 w-12 h-12 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                        2
+                    </div>
+                    <div class="bg-white rounded-lg p-6 flex-1 border border-slate-200">
+                        <h3 class="font-semibold text-slate-900 mb-2">Share your details</h3>
+                        <p class="text-slate-600">Send me your logo, photos, text, and any sites you like. If you're missing anything, I can draft light copy and source stock images. (I can also capture simple photos in LA/WeHo, quoted separately.)</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-6 items-start">
+                    <div class="flex-shrink-0 w-12 h-12 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                        3
+                    </div>
+                    <div class="bg-white rounded-lg p-6 flex-1 border border-slate-200">
+                        <h3 class="font-semibold text-slate-900 mb-2">I build it</h3>
+                        <p class="text-slate-600">You'll get progress updates every few days. I'll send you a staging link to review before we go live.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-6 items-start">
+                    <div class="flex-shrink-0 w-12 h-12 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                        4
+                    </div>
+                    <div class="bg-white rounded-lg p-6 flex-1 border border-slate-200">
+                        <h3 class="font-semibold text-slate-900 mb-2">Review and revisions</h3>
+                        <p class="text-slate-600">You get one round of reasonable revisions included. If something's off, I'll fix it fast.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-6 items-start">
+                    <div class="flex-shrink-0 w-12 h-12 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-lg">
+                        5
+                    </div>
+                    <div class="bg-white rounded-lg p-6 flex-1 border border-slate-200">
+                        <h3 class="font-semibold text-slate-900 mb-2">Launch</h3>
+                        <p class="text-slate-600">Once you're happy, we launch. I'll hand over all credentials and walk you through how to update content yourself if needed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Let's Get Started</h2>
+                <p class="text-lg text-slate-600 mb-2"><strong>Fastest way to reach me: call or text.</strong></p>
+                <p class="text-slate-500">Or use the form below (opens an email draft).</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <a href="tel:+17329797131" class="bg-emerald-50 border-2 border-emerald-200 rounded-lg p-8 hover:border-emerald-500 hover:shadow-lg transition-all text-center group">
+                    <div class="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                        </svg>
+                    </div>
+                    <div class="text-xl font-semibold text-slate-900 mb-2">Call or Text (Fastest)</div>
+                    <div class="text-emerald-600 font-medium text-lg">(732) 979-7131</div>
+                    <div class="text-sm text-slate-500 mt-2">9am-7pm daily</div>
+                </a>
+
+                <a href="mailto:dan@danbjohnson.com?subject=Local Web Package Inquiry" class="bg-slate-50 border-2 border-slate-200 rounded-lg p-8 hover:border-emerald-500 hover:shadow-lg transition-all text-center group">
+                    <div class="w-16 h-16 bg-slate-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div class="text-xl font-semibold text-slate-900 mb-2">Email</div>
+                    <div class="text-slate-600 font-medium">dan@danbjohnson.com</div>
+                    <div class="text-sm text-slate-500 mt-2">Response within 24 hours</div>
+                </a>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-slate-50 rounded-lg p-8 border border-slate-200">
+                <form id="contact-form" onsubmit="handleFormSubmit(event)">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-slate-700 mb-2">Your Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="business" class="block text-sm font-medium text-slate-700 mb-2">Business Name</label>
+                            <input type="text" id="business" name="business" required class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-slate-700 mb-2">Phone</label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="package" class="block text-sm font-medium text-slate-700 mb-2">Package Interest</label>
+                        <select id="package" name="package" required class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                            <option value="">Select a package</option>
+                            <option value="starter">Starter ($1,200)</option>
+                            <option value="growth">Growth ($2,500)</option>
+                            <option value="custom">Custom (Let's discuss)</option>
+                            <option value="unsure">Not sure yet</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="message" class="block text-sm font-medium text-slate-700 mb-2">Tell me about your project</label>
+                        <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border border-slate-300 rounded-md focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-emerald-600 text-white rounded-md font-medium hover:bg-emerald-700 transition-colors">
+                        Open email draft
+                    </button>
+                    <p class="text-xs text-slate-500 text-center mt-2">Opens your email app with a prefilled message.</p>
+                    
+                    <div class="mt-6 pt-6 border-t border-slate-300">
+                        <p class="text-sm text-slate-600 text-center mb-3">Or reach out directly:</p>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <a href="sms:+17329797131" class="flex-1 py-2 px-4 bg-emerald-600 text-white text-center rounded-md font-medium hover:bg-emerald-700 transition-colors">
+                                Text me instead
+                            </a>
+                            <a href="mailto:dan@danbjohnson.com" class="flex-1 py-2 px-4 border-2 border-slate-300 text-slate-700 text-center rounded-md font-medium hover:border-emerald-500 hover:text-emerald-700 transition-colors">
+                                dan@danbjohnson.com
+                            </a>
+                        </div>
+                    </div>
+                </form>
+                
+                <!-- Success message (hidden by default) -->
+                <div id="form-success" class="hidden mt-6 p-6 bg-emerald-50 border border-emerald-200 rounded-lg">
+                    <div class="flex items-start mb-4">
+                        <svg class="h-6 w-6 text-emerald-600 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <div>
+                            <h4 class="font-semibold text-slate-900 mb-2">Draft ready</h4>
+                            <p class="text-sm text-slate-600 mb-3">If your email app did not open, copy this message and email it to:</p>
+                            <div class="bg-white px-3 py-2 rounded border border-slate-200 font-mono text-sm text-slate-700 mb-3">
+                                dan@danbjohnson.com
+                            </div>
+                            <div class="bg-white p-3 rounded border border-slate-200 mb-3">
+                                <pre id="message-copy" class="text-xs text-slate-700 whitespace-pre-wrap font-mono"></pre>
+                            </div>
+                            <button onclick="copyMessage()" class="px-4 py-2 bg-emerald-600 text-white text-sm rounded hover:bg-emerald-700 transition-colors">
+                                Copy Message
+                            </button>
+                            <span id="copy-status" class="ml-3 text-sm text-emerald-600 opacity-0 transition-opacity">Copied.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 px-4 bg-gradient-to-br from-slate-50 to-slate-100">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Common Questions</h2>
+            </div>
+
+            <div class="space-y-4">
+                <details class="bg-white rounded-lg border border-slate-200 p-6 group">
+                    <summary class="font-semibold text-slate-900 cursor-pointer list-none flex justify-between items-center">
+                        What's included in the fixed price?
+                        <svg class="h-5 w-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </summary>
+                    <p class="mt-4 text-slate-600">The price covers everything listed in your chosen package: design, development, one round of revisions, Google Business Profile work, and launch. You'll also get all login credentials and a quick tutorial on how to make updates yourself.</p>
+                </details>
+
+                <details class="bg-white rounded-lg border border-slate-200 p-6 group">
+                    <summary class="font-semibold text-slate-900 cursor-pointer list-none flex justify-between items-center">
+                        How fast can you turn this around?
+                        <svg class="h-5 w-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </summary>
+                    <p class="mt-4 text-slate-600">Starter sites typically go live in 1-2 weeks. Growth packages typically take 2-3 weeks. Timeline depends on content readiness. Custom projects vary by scope, but I'll give you a firm timeline after we talk. If you need it faster, let me know and I'll see what I can do.</p>
+                </details>
+
+                <details class="bg-white rounded-lg border border-slate-200 p-6 group">
+                    <summary class="font-semibold text-slate-900 cursor-pointer list-none flex justify-between items-center">
+                        Do I need to provide content and images?
+                        <svg class="h-5 w-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </summary>
+                    <p class="mt-4 text-slate-600">Yes. You'll need to provide text for each page, your logo, and any photos you want on the site. If you don't have professional photos, I can source stock images or we can use what you have and upgrade later.</p>
+                </details>
+
+                <details class="bg-white rounded-lg border border-slate-200 p-6 group">
+                    <summary class="font-semibold text-slate-900 cursor-pointer list-none flex justify-between items-center">
+                        Can I update the site myself after launch?
+                        <svg class="h-5 w-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </summary>
+                    <p class="mt-4 text-slate-600">Absolutely. Wix, WordPress, and Shopify all have user-friendly editors. I'll show you how to make text and image updates. If you need bigger changes later, I'm happy to help for an hourly rate or we can scope it out as a separate project.</p>
+                </details>
+
+                <details class="bg-white rounded-lg border border-slate-200 p-6 group">
+                    <summary class="font-semibold text-slate-900 cursor-pointer list-none flex justify-between items-center">
+                        What happens if I need changes after launch?
+                        <svg class="h-5 w-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </summary>
+                    <p class="mt-4 text-slate-600">You get one round of reasonable revisions included before launch. After that, small tweaks are usually free if they take under 15 minutes. Bigger changes we'll quote separately. Most clients find they can handle day-to-day updates on their own.</p>
+                </details>
+
+                <details class="bg-white rounded-lg border border-slate-200 p-6 group">
+                    <summary class="font-semibold text-slate-900 cursor-pointer list-none flex justify-between items-center">
+                        What if I'm not in LA or West Hollywood?
+                        <svg class="h-5 w-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </summary>
+                    <p class="mt-4 text-slate-600">I focus on LA and West Hollywood for the local visibility and Google Business Profile work since I know these areas well. If you're elsewhere, reach out and we can discuss if it makes sense. Everything else can be done remotely.</p>
+                </details>
+
+                <details class="bg-white rounded-lg border border-slate-200 p-6 group">
+                    <summary class="font-semibold text-slate-900 cursor-pointer list-none flex justify-between items-center">
+                        Why should I choose you over a big agency?
+                        <svg class="h-5 w-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </summary>
+                    <p class="mt-4 text-slate-600">You're working directly with me, not a project manager passing things to a junior dev. I've built sites for government agencies, venture capital firms, and nonprofits. You get enterprise-level work at a local business price, with faster turnaround and no sales BS.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="text-xl font-bold text-white mb-4">Dan Johnson</div>
+                    <p class="text-sm">Full-stack engineer serving LA and West Hollywood with web development and local visibility services.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-white mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/" class="hover:text-emerald-400 transition-colors">Portfolio</a></li>
+                        <li><a href="#packages" class="hover:text-emerald-400 transition-colors">Packages</a></li>
+                        <li><a href="#how-it-works" class="hover:text-emerald-400 transition-colors">How It Works</a></li>
+                        <li><a href="#faq" class="hover:text-emerald-400 transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-white mb-4">Contact</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>
+                            <a href="tel:+17329797131" class="hover:text-emerald-400 transition-colors">
+                                (732) 979-7131
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:dan@danbjohnson.com" class="hover:text-emerald-400 transition-colors">
+                                dan@danbjohnson.com
+                            </a>
+                        </li>
+                        <li class="pt-2">
+                            <a href="https://github.com/danielbrianjohnson" target="_blank" rel="noopener noreferrer" class="inline-flex items-center hover:text-emerald-400 transition-colors">
+                                <svg class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                                GitHub
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-700 pt-8 text-sm text-center text-slate-400">
+                <p>&copy; 2026 Dan Johnson. All rights reserved.</p>
+                <p class="mt-2"><a href="#top" class="hover:text-emerald-400 transition-colors">Back to top</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const button = document.querySelector('button[aria-controls="mobile-menu"]');
+            const isHidden = menu.classList.contains('hidden');
+            
+            menu.classList.toggle('hidden');
+            button.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        }
+
+        // Close mobile menu
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const button = document.querySelector('button[aria-controls="mobile-menu"]');
+            menu.classList.add('hidden');
+            button.setAttribute('aria-expanded', 'false');
+        }
+
+        // Open contact form with pre-selected package
+        function openContactForm(packageType) {
+            const packageSelect = document.getElementById('package');
+            if (packageType === 'starter') {
+                packageSelect.value = 'starter';
+            } else if (packageType === 'growth') {
+                packageSelect.value = 'growth';
+            } else if (packageType === 'custom') {
+                packageSelect.value = 'custom';
+            }
+            
+            // Close mobile menu if open
+            closeMobileMenu();
+            
+            // Scroll to contact
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Handle form submission with fallback
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Build mailto link
+            const subject = `Local Web Package Inquiry - ${data.package}`;
+            const body = `Name: ${data.name}
+Business: ${data.business}
+Email: ${data.email}
+Phone: ${data.phone || 'Not provided'}
+Package: ${data.package}
+
+Message:
+${data.message || 'No message provided'}`;
+            
+            const mailtoLink = `mailto:dan@danbjohnson.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            // Store message for copy functionality
+            window.lastFormMessage = body;
+            
+            // Try to open mailto
+            window.location.href = mailtoLink;
+            
+            // Show success message with copy option
+            setTimeout(() => {
+                const form = document.getElementById('contact-form');
+                const successDiv = document.getElementById('form-success');
+                const messageCopy = document.getElementById('message-copy');
+                
+                form.classList.add('hidden');
+                successDiv.classList.remove('hidden');
+                messageCopy.textContent = body;
+                
+                // Scroll to success message
+                successDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 500);
+        }
+
+        // Copy message to clipboard
+        function copyMessage() {
+            const message = window.lastFormMessage;
+            const statusEl = document.getElementById('copy-status');
+            
+            if (message) {
+                navigator.clipboard.writeText(message).then(() => {
+                    // Show "Copied." message
+                    statusEl.classList.remove('opacity-0');
+                    statusEl.classList.add('opacity-100');
+                    
+                    // Fade out after 2 seconds
+                    setTimeout(() => {
+                        statusEl.classList.remove('opacity-100');
+                        statusEl.classList.add('opacity-0');
+                    }, 2000);
+                }).catch(() => {
+                    // Fallback for older browsers
+                    const textArea = document.createElement('textarea');
+                    textArea.value = message;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    
+                    // Show "Copied." message
+                    statusEl.classList.remove('opacity-0');
+                    statusEl.classList.add('opacity-100');
+                    
+                    setTimeout(() => {
+                        statusEl.classList.remove('opacity-100');
+                        statusEl.classList.add('opacity-0');
+                    }, 2000);
+                });
+            }
+        }
+
+        // Smooth scroll for anchor links (only for in-page anchors starting with #)
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    // Only handle anchors that are #something (not just #, and not tel: or mailto:)
+                    if (href && href.length > 1 && href.startsWith('#')) {
+                        const target = document.querySelector(href);
+                        if (target) {
+                            e.preventDefault();
+                            target.scrollIntoView({ behavior: 'smooth' });
+                            
+                            // Close mobile menu when clicking anchor links
+                            closeMobileMenu();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
