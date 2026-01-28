@@ -450,6 +450,284 @@
                 </div>
             </div>
 
+            <!-- AI Classification System -->
+            <div class="mb-20" id="ai-classification">
+                <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">AI-Powered Application Pre-Screening</h2>
+                <p class="text-lg text-slate-600 text-center max-w-3xl mx-auto mb-12 leading-relaxed">
+                    Automated quality filtering using GPT-4o to save analyst time while ensuring zero high-quality applications are lost
+                </p>
+
+                <!-- Key Metrics -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                    <div class="bg-gradient-to-br from-teal-50 to-teal-100 rounded-lg p-6 border-2 border-teal-400 shadow-lg">
+                        <div class="flex items-center justify-center mb-3">
+                            <svg class="h-8 w-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold text-teal-900 text-center mb-1">95.9%</div>
+                        <div class="text-sm text-teal-700 text-center font-medium">Adjusted Accuracy</div>
+                        <div class="text-xs text-teal-600 text-center mt-1">On quality-evaluated apps</div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-lg p-6 border-2 border-emerald-400 shadow-lg">
+                        <div class="flex items-center justify-center mb-3">
+                            <svg class="h-8 w-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold text-emerald-900 text-center mb-1">$2</div>
+                        <div class="text-sm text-emerald-700 text-center font-medium">Total Cost</div>
+                        <div class="text-xs text-emerald-600 text-center mt-1">For 500 applications</div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-sky-50 to-sky-100 rounded-lg p-6 border-2 border-sky-400 shadow-lg">
+                        <div class="flex items-center justify-center mb-3">
+                            <svg class="h-8 w-8 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold text-sky-900 text-center mb-1">0</div>
+                        <div class="text-sm text-sky-700 text-center font-medium">Finalists Lost</div>
+                        <div class="text-xs text-sky-600 text-center mt-1">Critical requirement met</div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-navy-50 to-navy-100 rounded-lg p-6 border-2 border-navy-400 shadow-lg">
+                        <div class="flex items-center justify-center mb-3">
+                            <svg class="h-8 w-8 text-navy-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold text-navy-900 text-center mb-1">3.1%</div>
+                        <div class="text-sm text-navy-700 text-center font-medium">False Positive Rate</div>
+                        <div class="text-xs text-navy-600 text-center mt-1">Only 15 of 489 quality apps</div>
+                    </div>
+                </div>
+
+                <!-- Overview -->
+                <div class="bg-white rounded-lg shadow-lg p-8 border border-navy-100 mb-12">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4">Overview</h3>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        In 2025, I developed an AI classification system to automatically pre-screen grant applications for the Keeling Curve Prize. The system evaluates applications through a 5-step pipeline combining rule-based checks with <code class="px-2 py-1 bg-slate-100 rounded text-sm font-mono text-slate-800">GPT-4o</code> scoring to identify low-quality submissions before human review. The goal: save analyst time without losing any viable candidates.
+                    </p>
+                </div>
+
+                <!-- Challenge & Solution Grid -->
+                <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                    <!-- The Challenge -->
+                    <div class="bg-white rounded-lg shadow-lg p-8 border border-orange-200">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4 flex items-center">
+                            <svg class="h-6 w-6 text-orange-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.268 15.5c-.77.833.192 2.5 1.732 2.5z"/>
+                            </svg>
+                            The Challenge
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            Initial validation revealed a critical problem: <strong class="text-orange-600">61% of applications scored exactly 85/100</strong>, making differentiation impossible.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            This score clustering indicated the AI prompts were miscalibrated—the system was told "high quality applications score 70-85" when winners should score 90-100, compressing the entire scale.
+                        </p>
+                    </div>
+
+                    <!-- The Solution -->
+                    <div class="bg-white rounded-lg shadow-lg p-8 border border-teal-200">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4 flex items-center">
+                            <svg class="h-6 w-6 text-teal-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            The Solution
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            I completely overhauled the prompt calibration with explicit score ranges:
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li><strong>0-44:</strong> REJECT (weak fundamentals, missing data)</li>
+                            <li><strong>45-60:</strong> BORDERLINE (below average, some merit)</li>
+                            <li><strong>61-74:</strong> GOOD (solid but not exceptional)</li>
+                            <li><strong>75-84:</strong> STRONG (very good quality)</li>
+                            <li><strong>85-89:</strong> EXCELLENT (approaching winner quality)</li>
+                            <li><strong>90-100:</strong> EXCEPTIONAL (winner tier)</li>
+                        </ul>
+                        <p class="text-sm text-slate-600 mt-4">
+                            For borderline cases (scores 45-70), the system applies a second-pass "strict mode" evaluation and averages the two scores to reduce false negatives.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 5-Step Workflow -->
+                <div class="bg-white rounded-lg shadow-lg p-8 border border-navy-100 mb-12">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6 text-center">5-Step Classification Pipeline</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-navy-600 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-slate-900 mb-1">Language Detection</h4>
+                                <p class="text-slate-600 text-sm"><code class="px-1.5 py-0.5 bg-slate-100 rounded text-xs font-mono text-slate-800">GPT-4o-mini</code> checks if application is primarily in English</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-navy-600 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-slate-900 mb-1">Carbon Content Check</h4>
+                                <p class="text-slate-600 text-sm">Ensures application addresses greenhouse gas reduction using keyword detection</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-navy-600 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-slate-900 mb-1">Response Completeness</h4>
+                                <p class="text-slate-600 text-sm">Counts sentences in 4 core fields (Purpose: 3 min, Project Description: 5 min, GHG Methodology: 5 min, Competitive Landscape: 3 min)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-navy-600 text-white rounded-full flex items-center justify-center font-bold">4</div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-slate-900 mb-1">Duplicate Detection</h4>
+                                <p class="text-slate-600 text-sm">Identifies copy-pasted or templated responses across fields</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-navy-600 text-white rounded-full flex items-center justify-center font-bold">5</div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-slate-900 mb-1">AI Quality Scoring</h4>
+                                <p class="text-slate-600 text-sm mb-2"><code class="px-1.5 py-0.5 bg-slate-100 rounded text-xs font-mono text-slate-800">GPT-4o</code> evaluates using a 100-point rubric:</p>
+                                <ul class="text-xs text-slate-600 space-y-1 ml-4">
+                                    <li>• <strong>GHG Impact Clarity (40 pts)</strong> - Methodology, quantification, baseline data</li>
+                                    <li>• <strong>Completeness (25 pts)</strong> - All required fields with substantive detail</li>
+                                    <li>• <strong>Innovation (20 pts)</strong> - Novel approach, differentiation</li>
+                                    <li>• <strong>Feasibility (15 pts)</strong> - Realistic implementation plan</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results & Impact -->
+                <div class="bg-gradient-to-br from-teal-50 to-sky-50 rounded-lg shadow-lg p-8 border-2 border-teal-200 mb-12">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6 flex items-center">
+                        <svg class="h-6 w-6 text-teal-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        Results & Impact
+                    </h3>
+                    <p class="text-slate-700 mb-4 leading-relaxed">
+                        Validation on <strong>503 applications</strong> (Nov 2024 - April 2025):
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-white rounded-lg p-4 border border-teal-200">
+                            <div class="text-2xl font-bold text-teal-600 mb-1">458</div>
+                            <div class="text-sm text-slate-600">True Positives: Correctly identified high-quality apps</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border border-teal-200">
+                            <div class="text-2xl font-bold text-teal-600 mb-1">11</div>
+                            <div class="text-sm text-slate-600">True Negatives: Correctly filtered low-quality apps</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border border-orange-200">
+                            <div class="text-2xl font-bold text-orange-600 mb-1">29</div>
+                            <div class="text-sm text-slate-600">False Positives: Low-quality apps sent to review (safe - caught in manual review)</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4 border border-orange-200">
+                            <div class="text-2xl font-bold text-orange-600 mb-1">3</div>
+                            <div class="text-sm text-slate-600">False Negatives: High-quality apps filtered (none were finalists, all scored below average)</div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-6 border-2 border-teal-400">
+                        <p class="text-slate-700 mb-3">
+                            <strong class="text-teal-700">Raw accuracy: 93.2%</strong>
+                        </p>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            <strong>Key Finding:</strong> Nearly half of the false positives (14 of 29, or 48.3%) were applications submitted on or after January 13th, 2025. These were automatically marked as not to be reviewed due to reaching the 500-application cap, not due to quality issues. When excluding these deadline-based rejections, the system achieved <strong class="text-teal-700">95.9% accuracy</strong> on the 489 applications that actually required quality evaluation—with only <strong>15 false positives (3.1% FP rate)</strong> and <strong>3 false negatives (0.6% FN rate)</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Technical Architecture -->
+                <div class="bg-white rounded-lg shadow-lg p-8 border border-navy-100 mb-12">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6">Technical Architecture</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold text-slate-900 mb-3">Stack & Infrastructure</h4>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li class="flex items-start">
+                                    <span class="text-navy-600 mr-2">•</span>
+                                    <span><strong>Framework:</strong> <code class="px-1.5 py-0.5 bg-slate-100 rounded text-xs font-mono text-slate-800">Django 4.x</code> with <code class="px-1.5 py-0.5 bg-slate-100 rounded text-xs font-mono text-slate-800">PostgreSQL</code> (AWS RDS)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-navy-600 mr-2">•</span>
+                                    <span><strong>AI Models:</strong> <code class="px-1.5 py-0.5 bg-slate-100 rounded text-xs font-mono text-slate-800">GPT-4o</code> for scoring, <code class="px-1.5 py-0.5 bg-slate-100 rounded text-xs font-mono text-slate-800">GPT-4o-mini</code> for language detection</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-navy-600 mr-2">•</span>
+                                    <span><strong>Temperature:</strong> 0.5 for standard evaluation, 0.7 for strict second-pass</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-navy-600 mr-2">•</span>
+                                    <span><strong>Cost:</strong> ~$0.004 per application ($2.50/$10 per 1M tokens for GPT-4o)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-900 mb-3">Validation Methodology</h4>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li class="flex items-start">
+                                    <span class="text-navy-600 mr-2">•</span>
+                                    <span><strong>Training:</strong> 7 example applications (2 winners, 2 high-quality, 3 low-quality)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-navy-600 mr-2">•</span>
+                                    <span><strong>Validation:</strong> Compares AI predictions vs human labels with no database changes</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-navy-600 mr-2">•</span>
+                                    <span><strong>Deployment:</strong> Production at <a href="https://kcp-conduit.org" target="_blank" class="text-navy-600 hover:text-navy-800 underline">kcp-conduit.org</a> (January 2026)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-navy-600 mr-2">•</span>
+                                    <span><strong>Feedback Loop:</strong> Analysts review filtered apps to validate accuracy and refine prompts</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Learnings -->
+                <div class="bg-white rounded-lg shadow-lg p-8 border border-navy-100">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6 flex items-center">
+                        <svg class="h-6 w-6 text-sky-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                        Key Learnings
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="w-2 h-2 bg-sky-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <p class="text-slate-600"><strong>Prompt calibration is critical</strong> - telling the AI "high quality = 70-85" compressed the entire scoring scale</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-2 h-2 bg-sky-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <p class="text-slate-600"><strong>Averaging (not minimum)</strong> for second-pass evaluation reduces false negatives while maintaining precision</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-2 h-2 bg-sky-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <p class="text-slate-600"><strong>False negatives aren't always the lowest human-scored apps</strong> - AI evaluates technical merit while humans evaluate holistically</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-2 h-2 bg-sky-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <p class="text-slate-600"><strong>Static thresholds (sentence counting)</strong> work well for early-stage filtering before expensive AI calls</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-2 h-2 bg-sky-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <p class="text-slate-600"><strong>Understanding deadline-based rejections vs quality-based rejections</strong> reveals true system performance (95.9% vs 93.2%)</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
             <!-- Technical Architecture -->
             <div class="mb-20">
                 <h2 class="text-3xl font-bold text-slate-900 mb-8 text-center">Technical Architecture</h2>
