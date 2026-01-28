@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dan Johnson - Full Stack Software Engineer</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22'
+                        },
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        .animate-bounce {
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(-25%);
+                animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+            }
+            50% {
+                transform: none;
+                animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            }
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .5;
+            }
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .group:hover .group-hover\:scale-110 {
+            transform: scale(1.1);
+        }
+        
+        .group:hover .group-hover\:opacity-100 {
+            opacity: 1;
+        }
+        
+        .group:hover .group-hover\:text-emerald-600 {
+            color: #059669;
+        }
+        
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .transition-colors {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .transition-transform {
+            transition-property: transform;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .duration-300 {
+            transition-duration: 300ms;
+        }
+        
+        .duration-500 {
+            transition-duration: 500ms;
+        }
+        
+        .hover\:scale-105:hover {
+            transform: scale(1.05);
+        }
+        
+        .hover\:-translate-y-1:hover {
+            transform: translateY(-0.25rem);
+        }
+        
+        .hover\:-translate-y-2:hover {
+            transform: translateY(-0.5rem);
+        }
+        
+        .hover\:shadow-lg:hover {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        
+        .hover\:shadow-xl:hover {
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .backdrop-blur-sm {
+            backdrop-filter: blur(4px);
+        }
+        
+        .blur-xl {
+            filter: blur(24px);
+        }
+        
+        .blur-3xl {
+            filter: blur(64px);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 bg-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="/">
+                    <div class="text-xl font-bold text-slate-900 bg-gradient-to-r from-emerald-700 to-emerald-500 bg-clip-text text-transparent">
+                        DJ
+                    </div>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/#about" class="text-slate-700 hover:text-emerald-700 transition-colors relative group">
+                        About
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="/local/" class="text-slate-700 hover:text-emerald-700 transition-colors relative group">
+                        Local Web Services
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="/my-team/" class="text-slate-700 hover:text-emerald-700 transition-colors relative group">
+                        My Team
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="/#experience" class="text-slate-700 hover:text-emerald-700 transition-colors relative group">
+                        Experience
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="/#projects" class="text-slate-700 hover:text-emerald-700 transition-colors relative group">
+                        Projects
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="/#skills" class="text-slate-700 hover:text-emerald-700 transition-colors relative group">
+                        Skills
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="/#contact" class="text-slate-700 hover:text-emerald-700 transition-colors relative group">
+                        Contact
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-600 transition-all group-hover:w-full"></span>
+                    </a>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="https://www.linkedin.com/in/danbjohnsonn/" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center justify-center w-10 h-10 rounded-md hover:bg-emerald-50 hover:text-emerald-700 transition-colors">
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/danielbrianjohnson" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center justify-center w-10 h-10 rounded-md hover:bg-emerald-50 hover:text-emerald-700 transition-colors">
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-900 via-emerald-800 to-green-900"></div>
+
+        <!-- Floating Geometric Shapes -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-20 h-20 bg-green-400/10 rounded-full animate-pulse"></div>
+            <div class="absolute top-40 right-20 w-16 h-16 bg-emerald-400/15 rotate-45 animate-bounce"></div>
+            <div class="absolute bottom-40 left-20 w-12 h-12 bg-teal-400/10 rounded-full animate-pulse" style="animation-delay: 1000ms;"></div>
+            <div class="absolute bottom-20 right-40 w-24 h-24 bg-green-400/10 rotate-12 animate-bounce" style="animation-delay: 500ms;"></div>
+            
+            <!-- Grid Pattern -->
+            <div class="absolute inset-0" style="background-image: linear-gradient(rgba(16,185,129,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,0.05) 1px,transparent 1px); background-size: 50px 50px;"></div>
+        </div>
+
+        <div class="relative z-10 text-center text-white max-w-5xl mx-auto px-4">
+            <div class="mb-8">
+                <!-- Animated Badge -->
+                <div class="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-emerald-400/20 mb-6">
+                    <svg class="h-4 w-4 mr-2 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    </svg>
+                    <span class="text-sm">Let's build something</span>
+                </div>
+
+                <h1 class="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-white via-green-100 to-emerald-200 bg-clip-text text-transparent">
+                    DAN JOHNSON
+                </h1>
+                <p class="text-2xl md:text-3xl text-emerald-100 mb-8 font-light">
+                    Full Stack Software Engineer & Architect
+                </p>
+                <p class="text-lg text-emerald-200 max-w-3xl mx-auto leading-relaxed">
+                    Building secure, scalable web platforms for enterprise and mission-driven teams.
+                    As a senior engineer at Protegrity and founder of my own development business, 
+                    I design and deliver high-impact software—from enterprise data platforms to nonprofit 
+                    web applications. 
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+                <button onclick="scrollToSection('projects')" 
+                        class="inline-flex items-center justify-center gap-2 px-8 py-3 bg-white text-emerald-900 rounded-md font-medium hover:bg-emerald-50 shadow-lg hover:shadow-xl transition-all">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <circle cx="12" cy="12" r="6"/>
+                        <circle cx="12" cy="12" r="2"/>
+                    </svg>
+                    View My Work
+                </button>
+                <a href="/local/" 
+                   class="inline-flex items-center justify-center gap-2 px-8 py-3 bg-emerald-600 text-white rounded-md font-medium hover:bg-emerald-700 shadow-lg hover:shadow-xl transition-all">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    Local Web Services
+                </a>
+                <button onclick="scrollToSection('contact')" 
+                        class="inline-flex items-center justify-center gap-2 px-8 py-3 border-2 border-emerald-200 text-emerald-100 rounded-md font-medium hover:bg-emerald-800/50 hover:text-white backdrop-blur-sm transition-all">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <rect width="20" height="16" x="2" y="4" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                    Get In Touch
+                </button>
+            </div>
+
+            <button onclick="scrollToSection('about')" class="animate-bounce">
+                <div class="w-12 h-12 rounded-full border-2 border-emerald-300/40 flex items-center justify-center hover:border-emerald-200/60 transition-colors">
+                    <svg class="h-5 w-5 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m7-7l-7 7-7-7"/>
+                    </svg>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white relative">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 1px 1px,rgba(16,185,129,0.05) 1px,transparent 0); background-size: 20px 20px;"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-20">
+                <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold mb-4 border-emerald-200 text-emerald-700">
+                    About Me
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                    Passionate About
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-emerald-800">
+                        Problem-Solving
+                    </span>
+                </h2>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    Creating secure, scalable software that solves meaningful problems.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-12 items-start mb-16">
+                <!-- Profile Card -->
+                <div class="lg:col-span-1">
+                    <div class="p-8 text-center shadow-lg hover:shadow-xl transition-shadow border-emerald-100 rounded-lg border bg-white">
+                        <div class="w-32 h-32 bg-gradient-to-br from-emerald-100 to-emerald-200 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <svg class="h-16 w-16 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <polyline points="16 18 22 12 16 6"/>
+                                <polyline points="8 6 2 12 8 18"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Dan Johnson</h3>
+                        <p class="text-slate-600 mb-4">Full Stack Engineer</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="https://www.linkedin.com/in/danbjohnsonn/" target="_blank" rel="noreferrer" 
+                               class="text-emerald-700 hover:bg-emerald-50 p-2 rounded transition-colors">
+                                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                                </svg>
+                            </a>
+                            <a href="https://github.com/danielbrianjohnson" target="_blank" rel="noreferrer" 
+                               class="text-emerald-700 hover:bg-emerald-50 p-2 rounded transition-colors">
+                                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-3xl font-semibold text-slate-900 mb-8">Engineering in the Real World</h3>
+                    <div class="space-y-6 text-slate-600 leading-relaxed">
+                        <p class="text-lg">
+                            I’m a full stack engineer with 7+ years of experience building production-ready 
+                            systems across enterprise, nonprofit, and government environments. From climate-focused 
+                            platforms to investment tracking dashboards, I specialize in developing clean, scalable 
+                            applications using Python, Django, JavaScript, and AWS.
+                        </p>
+                        <p class="text-lg">
+                            I’ve led development teams, architected full-stack solutions, and delivered software used 
+                            by analysts, executives, and public users alike. I’ve also worked on classified defense 
+                            projects in the past, bringing a deep respect for performance, security, and reliability 
+                            into every project I touch.
+                        </p>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mt-12">
+                        <div class="text-center">
+                            <svg class="h-8 w-8 text-emerald-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <div class="text-2xl font-bold text-slate-900">7+</div>
+                            <div class="text-sm text-slate-600">Years Experience</div>
+                        </div>
+                        <div class="text-center">
+                            <svg class="h-8 w-8 text-emerald-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            <div class="text-2xl font-bold text-slate-900">15+</div>
+                            <div class="text-sm text-slate-600">Projects Delivered</div>
+                        </div>
+                        <div class="text-center">
+                            <svg class="h-8 w-8 text-emerald-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                            </svg>
+                            <div class="text-2xl font-bold text-slate-900">5+</div>
+                            <div class="text-sm text-slate-600">Team Members Led</div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tech Stack Cards -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-emerald-50 rounded-lg border bg-white p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-emerald-500 to-green-500 p-4 mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-semibold text-slate-900 mb-2">Frontend</h4>
+                    <p class="text-sm text-slate-600">Javascript, React, Boostrap, HTML, CSS</p>
+                </div>
+
+                <div class="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-emerald-50 rounded-lg border bg-white p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-teal-500 to-emerald-500 p-4 mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M3 5V19A9 3 0 0 0 21 19V5"/>
+                            <path d="M3 12A9 3 0 0 0 21 12"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-semibold text-slate-900 mb-2">Backend</h4>
+                    <p class="text-sm text-slate-600">Python, Django, REST APIs, PostgreSQL</p>
+                </div>
+
+                <div class="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-emerald-50 rounded-lg border bg-white p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-green-500 to-teal-500 p-4 mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-semibold text-slate-900 mb-2">Cloud</h4>
+                    <p class="text-sm text-slate-600">AWS, GCP, Docker, Git, Jenkins</p>
+                </div>
+
+                <div class="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-emerald-50 rounded-lg border bg-white p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-emerald-600 to-green-600 p-4 mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="h-8 w-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+                            <path d="M12 18h.01"/>
+                        </svg>
+                    </div>
+                    <h4 class="font-semibold text-slate-900 mb-2">Bonus</h4>
+                    <p class="text-sm text-slate-600">WordPress, Wix, SEO optimization, Design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 bg-gradient-to-br from-emerald-50 to-slate-100 relative">
+        <div class="absolute inset-0" style="background-image: linear-gradient(45deg,transparent 25%,rgba(16,185,129,0.03) 25%,rgba(16,185,129,0.03) 50%,transparent 50%,transparent 75%,rgba(16,185,129,0.03) 75%); background-size: 20px 20px;"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-20">
+                <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold mb-4 border-emerald-200 text-emerald-700">
+                    Experience
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                    Built Through
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-emerald-800">
+                        Experience
+                    </span>
+                </h2>
+                <p class="text-xl text-slate-600">Delivering impactful solutions across enterprise, nonprofit, and government sectors</p>
+            </div>
+
+            <div class="space-y-8">
+
+    <!-- Senior Software Engineer -->
+    <div class="group hover:shadow-xl transition-all duration-300 overflow-hidden border-emerald-50 rounded-lg border bg-white">
+        <div class="h-1 bg-gradient-to-r from-emerald-500 to-green-500"></div>
+        <div class="p-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-900 mb-1">Senior Software Engineer</h3>
+                    <a href="https://www.protegrity.com/" target="_blank" rel="noopener noreferrer" class="text-lg text-slate-600">Protegrity</a>
+                </div>
+                <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold self-start lg:self-center mt-2 lg:mt-0 bg-emerald-100 text-emerald-700 hover:bg-emerald-200">
+                    Apr 2023 – Present
+                </div>
+            </div>
+            <p class="text-slate-600 mb-6 text-lg leading-relaxed">
+                Leading U.S. development efforts on a global engineering team, delivering secure, scalable web applications that support enterprise data protection and internal operations.
+            </p>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Promoted after delivering consistently impactful features</span>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Sole U.S.-based developer on a distributed global team</span>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Led development of MFA and 7+ key customer facing features</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Founder / Full Stack Engineer -->
+    <div class="group hover:shadow-xl transition-all duration-300 overflow-hidden border-emerald-50 rounded-lg border bg-white">
+        <div class="h-1 bg-gradient-to-r from-teal-500 to-emerald-500"></div>
+        <div class="p-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-900 mb-1">Founder / Full Stack Engineer</h3>
+                    <p class="text-lg text-slate-600">Independent Web Dev Business</p>
+                </div>
+                <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold self-start lg:self-center mt-2 lg:mt-0 bg-emerald-100 text-emerald-700 hover:bg-emerald-200">
+                    May 2018 – Present
+                </div>
+            </div>
+            <p class="text-slate-600 mb-6 text-lg leading-relaxed">
+                I run a small dev studio where I build secure, high-performance web apps for startups, nonprofits, and mission-driven orgs. Projects range from AI-powered resume tools to internal dashboards managing $100M+ in VC capital.
+            </p>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Built Global Warming Mitigation Platform for $50K climate prize</span>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Developed private VC dashboard managing $100M+ portfolio</span>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Launched SnowWhatsOpen, DevCV, and nonprofit CRM tools</span>
+                </div>
+            </div>
+        </div>
+    </div>
+          
+    <!-- Seimens / Comfy / Full Stack Engineer -->
+    <div class="group hover:shadow-xl transition-all duration-300 overflow-hidden border-emerald-50 rounded-lg border bg-white">
+        <div class="h-1 bg-gradient-to-r from-emerald-500 to-green-500"></div>
+        <div class="p-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-900 mb-1">Full Stack Developer</h3>
+                    <a href="https://www.enlightedinc.com/" target="_blank" rel="noopener noreferrer" class="text-lg text-slate-600">Enlighted / Siemens</a>
+                </div>
+                <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold self-start lg:self-center mt-2 lg:mt-0 bg-emerald-100 text-emerald-700 hover:bg-emerald-200">
+                    Mar 2022 – Jan 2023
+                </div>
+            </div>
+            <p class="text-slate-600 mb-6 text-lg leading-relaxed">
+                Contributed to enterprise-scale systems within a multi-tier architecture team, gaining experience in collaborative development across large organizations and modern CI/CD pipelines.
+            </p>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Developed REST APIs and internal tools using Django and React</span>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Deployed and maintained customer-facing apps on AWS and GCP</span>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Navigated corporate engineering workflows in a Fortune 500 environment</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Full Stack Developer - Space Force -->
+    <div class="group hover:shadow-xl transition-all duration-300 overflow-hidden border-emerald-50 rounded-lg border bg-white">
+        <div class="h-1 bg-gradient-to-r from-green-500 to-teal-500"></div>
+        <div class="p-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-900 mb-1">Full Stack Developer</h3>
+                    <p class="text-lg text-slate-600">Infinity Systems Engineering (Space Force)</p>
+                </div>
+                <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold self-start lg:self-center mt-2 lg:mt-0 bg-emerald-100 text-emerald-700 hover:bg-emerald-200">
+                    May 2021 – Mar 2022
+                </div>
+            </div>
+            <p class="text-slate-600 mb-6 text-lg leading-relaxed">
+                Hired to architect, build, and deliver a secure Django-based government platform—led all technical work while mentoring a junior engineer through the 10-month development lifecycle.
+            </p>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Architected secure web apps for internal Space Force operations</span>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Built interactive 3D globe feature for classified satellite visualization</span>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Maintained 80%+ unit test coverage and enforced cybersecurity compliance</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Systems Integration Engineer -->
+    <div class="group hover:shadow-xl transition-all duration-300 overflow-hidden border-emerald-50 rounded-lg border bg-white">
+        <div class="h-1 bg-gradient-to-r from-emerald-600 to-green-600"></div>
+        <div class="p-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
+                <div>
+                    <h3 class="text-2xl font-semibold text-slate-900 mb-1">Systems Integration Engineer</h3>
+                    <p class="text-lg text-slate-600">Aerodyne Industries (Missile Defense Agency)</p>
+                </div>
+                <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold self-start lg:self-center mt-2 lg:mt-0 bg-emerald-100 text-emerald-700 hover:bg-emerald-200">
+                    Jul 2019 – May 2021
+                </div>
+            </div>
+            <p class="text-slate-600 mb-6 text-lg leading-relaxed">
+                Developed simulation software and automation tools for large-scale missile defense exercises supporting national security operations.
+            </p>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Built Python, Java, Bash, and Perl tools for simulation accuracy and analytics</span>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Automated network configs with Cisco DCNM</span>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <svg class="h-5 w-5 text-emerald-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <span class="text-slate-600">Supported live training exercises for the DoD</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold mb-4 border-emerald-200 text-emerald-700">
+                    Portfolio
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                    Featured 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-emerald-800">
+                        Projects
+                    </span>
+                </h2>
+                <p class="text-xl text-slate-600">Showcasing innovative solutions and technical expertise</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                <!-- Projects will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Local Web + Visibility CTA Section -->
+    <section class="py-24 bg-gradient-to-br from-emerald-50 to-green-50 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0">
+            <div class="absolute top-20 left-10 w-32 h-32 bg-emerald-400/10 rounded-full blur-xl"></div>
+            <div class="absolute bottom-20 right-10 w-40 h-40 bg-green-400/10 rounded-full blur-xl"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
+            <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold mb-4 border-emerald-300 text-emerald-700">
+                Local Services
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                LA & West Hollywood
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-green-600">
+                    Business Websites
+                </span>
+            </h2>
+            <p class="text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
+                Fixed-scope web packages for local businesses. Fast turnaround, mobile-first design, and Google Business Profile optimization to get you found online.
+            </p>
+
+            <!-- Value Props -->
+            <div class="grid md:grid-cols-3 gap-6 mb-10 text-left">
+                <div class="bg-white rounded-lg p-6 border border-emerald-100 shadow-sm">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="h-6 w-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Fast Turnaround</h3>
+                    <p class="text-sm text-slate-600">Most sites live in 5-10 days</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 border border-emerald-100 shadow-sm">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="h-6 w-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Fixed Pricing</h3>
+                    <p class="text-sm text-slate-600">Know your cost up front</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 border border-emerald-100 shadow-sm">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="h-6 w-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Local SEO</h3>
+                    <p class="text-sm text-slate-600">Show up when customers search</p>
+                </div>
+            </div>
+
+            <a href="/local/" class="inline-flex items-center justify-center px-8 py-4 bg-emerald-600 text-white rounded-md font-medium hover:bg-emerald-700 shadow-lg hover:shadow-xl transition-all text-lg">
+                View Packages & Pricing
+                <svg class="h-5 w-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-gradient-to-br from-emerald-900 to-green-900 text-white relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0">
+            <div class="absolute top-20 left-10 w-32 h-32 bg-emerald-400/10 rounded-full blur-xl"></div>
+            <div class="absolute bottom-20 right-10 w-40 h-40 bg-green-400/10 rounded-full blur-xl"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-teal-400/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-20">
+                <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold mb-4 border-emerald-400/30 text-emerald-100">
+                    Technical Skills
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Comprehensive 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-emerald-200">
+                        Expertise
+                    </span>
+                </h2>
+                <p class="text-xl text-emerald-100">Mastery across the entire technology stack</p>
+            </div>
+
+            <!-- Technology Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6" id="skills-grid">
+                <!-- Skills will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold mb-4 border-emerald-200 text-emerald-700">
+                Get In Touch
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                Let's Build Something 
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-emerald-800">
+                    Amazing
+                </span>
+            </h2>
+            <p class="text-xl text-slate-600 mb-12 max-w-2xl mx-auto">
+                Ready to discuss your next project? I'm always interested in new opportunities and challenges.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center mb-8">
+                <a href="mailto:daniel.brian.johnson@gmail.com" 
+                   class="inline-flex items-center justify-center gap-2 px-8 py-3 bg-emerald-700 text-white rounded-md font-medium hover:bg-emerald-800 shadow-lg hover:shadow-xl transition-all">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <rect width="20" height="16" x="2" y="4" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                    daniel.brian.johnson@gmail.com
+                </a>
+                <a href="https://www.linkedin.com/in/danbjohnsonn/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-2 px-8 py-3 border border-emerald-200 text-emerald-700 rounded-md font-medium hover:bg-emerald-50 transition-all no-underline">
+                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/danielbrianjohnson"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 px-8 py-3 border border-emerald-200 text-emerald-700 rounded-md font-medium hover:bg-emerald-50 transition-all no-underline">
+                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                GitHub
+            </a>
+            </div>
+
+            <!-- Local Business CTA -->
+            <div class="mb-12">
+                <p class="text-slate-600">
+                    For local business websites & Google visibility, see 
+                    <a href="/local/" class="text-emerald-700 font-semibold hover:text-emerald-800 underline">Local Web Services →</a>
+                </p>
+            </div>
+
+            <div class="bg-emerald-50 rounded-2xl p-8 border border-emerald-100">
+                <p class="text-slate-600 mb-4">
+                    <strong>Based in Los Angeles, CA</strong> • Available for cool projects
+                </p>
+                <p class="text-slate-500">Response time: Usually within a few hours</p>
+            </div>
+        </div>
+    </section>
+
+     <!-- Footer -->
+    <footer class="bg-emerald-950 text-emerald-200 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                   <p class="text-lg">&copy; 2025 Dan Johnson.</p>
+                    <p class="text-sm text-emerald-400/60">If the year’s off, I forgot to update it ¯\_(ツ)_/¯</p>
+                </div>
+                <div class="flex flex-col md:flex-row md:space-x-8 text-center md:text-left space-y-2 md:space-y-0">
+                    <a href="mailto:youremail@example.com" class="hover:text-white transition-colors">daniel.brian.johnson@gmail.com</a>
+                    <a href="assets/resumes/Dan_Johnson_Resume.pdf" download="Dan_Johnson_Resume.pdf" class="hover:text-white transition-colors">
+                        Download Resume
+                    </a>                
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data
+        const projects = [
+            {
+              title: "GeoReputation",
+              description: "AI-powered SaaS that tracks brand visibility across generative AI systems (ChatGPT, Claude, Gemini, Perplexity) with multi-LLM insights, sentiment, competitor benchmarking, and automated reporting.",
+              tech: ["Django", "Next.js", "PostgreSQL", "Redis", "Celery", "AWS"],
+              status: "In Development",
+              stars: "AI/ML",
+              gradient: "from-emerald-600 to-teal-600",
+              image: "assets/images/georeputation.png",
+              href: "/georeputation/"
+            },
+            {
+                title: "Global Warming Mitigation Project",
+                description: "Django REST web app for nonprofit managing $50,000 annual prize applications, comprehensive winner records, and financial tracking.",
+                tech: ["Django", "Python", "AWS", "PostgreSQL"],
+                status: "Live",
+                stars: "Non-profit",
+                gradient: "from-emerald-500 to-green-500",
+                image: "assets/images/gwmp.png",
+                href: "/gwmp/"
+            },
+            {
+                title: "Venture Capital Investment Platform",
+                description: "Private investment tracking system managing $100M+ portfolio with financial analysis, two-factor authentication, and document management.",
+                tech: ["Django REST", "Twilio API", "AWS", "PostgreSQL"],
+                status: "Live",
+                stars: "$100M+",
+                gradient: "from-teal-500 to-emerald-500",
+                image: "assets/images/volo.png",
+                href: "/rvm/"
+            },
+            {
+                title: "Protegrity Portal",
+                description: "Enterprise data protection platform serving global customers with compatibility matrix and real-time notification systems.",
+                tech: ["Django", "jQuery", "JavaScript", "AWS"],
+                status: "Enterprise",
+                stars: "Global",
+                image: "assets/images/protegrity.png",
+                gradient: "from-green-500 to-teal-500",
+                href: "/protegrity/"
+            },
+            {
+                title: "Space Force Application",
+                description: "Secure government application with high-quality, scalable architecture meeting strict cybersecurity requirements.",
+                tech: ["Django REST", "Python", "Selenium", "Bootstrap"],
+                status: "Classified",
+                stars: "TS/SCI",
+                image: "assets/images/spaceforce.png",
+                gradient: "from-emerald-600 to-green-600",
+                href: "/spaceforce/"
+            },
+            {
+                title: "John D. McDonald Foundation",
+                description: "Charity website handling payments and user data management for memorial foundation with integrated donation processing.",
+                tech: ["WordPress", "PHP", "MySQL", "Payment Gateway"],
+                status: "Live",
+                stars: "Charity",
+                image: "assets/images/jdm.png",
+                gradient: "from-teal-600 to-emerald-600",
+                href: "/jdm/"
+            },
+            {
+                title: "Missile Defense Simulations",
+                description: "Complex simulation systems for Ballistic Missile Defense exercises with automated network configuration and data analysis.",
+                tech: ["Python", "Java", "Bash", "Cisco DCNM"],
+                status: "Government",
+                stars: "MDA",
+                image: "assets/images/mda.png",
+                gradient: "from-green-600 to-teal-600",
+                href: "/mda/"
+            }
+        ];
+
+        const skills = [
+    "Django", "JavaScript", "HTML/CSS", "jQuery", "Bootstrap",
+    "Python", "React", "Java", "PHP", "REST APIs",
+    "PostgreSQL", "MySQL",
+    "AWS Certified AI Practitioner", "AWS Certified Cloud Practitioner", "GCP",
+    "Git", "Jenkins", "Docker", "JIRA",
+    "CompTIA Security+", "Cybersecurity",
+    "Selenium", "Twilio API", "MATLAB", "Bash", "Perl"
+];
+
+        
+        function handleProjectClick(slug) {
+            // Navigate to the specific project page
+            window.location.href = `${slug}.html`;
+        }
+
+        // Functions
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        function updateNavbar() {
+    const navbar = document.getElementById('navbar');
+    const navLinks = navbar.querySelectorAll('.hidden.md\\:flex button, .hidden.md\\:flex a[href^="/"]'); // Select nav buttons and links
+    const scrolled = window.scrollY > 50;
+    
+    if (scrolled) {
+        // Scrolled state - white background, dark text
+        navbar.classList.add('bg-white/95', 'backdrop-blur-sm', 'shadow-sm', 'border-b', 'border-slate-200');
+        navbar.classList.remove('bg-transparent');
+        
+        // Make nav links dark
+        navLinks.forEach(link => {
+            link.classList.remove('text-white', 'hover:text-emerald-100');
+            link.classList.add('text-slate-700', 'hover:text-emerald-700');
+        });
+    } else {
+        // Top of page - transparent background, white text
+        navbar.classList.remove('bg-white/95', 'backdrop-blur-sm', 'shadow-sm', 'border-b', 'border-slate-200');
+        navbar.classList.add('bg-transparent');
+        
+        // Make nav links white
+        navLinks.forEach(link => {
+            link.classList.remove('text-slate-700', 'hover:text-emerald-700');
+            link.classList.add('text-white', 'hover:text-emerald-100');
+        });
+    }
+}
+
+        // In your renderProjects function, make sure the click handler uses the slug:
+        function renderProjects() {
+        const container = document.getElementById('projects-grid');
+        container.innerHTML = projects.map(project => `
+            <a href="${project.href}" class="block group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 overflow-hidden border-emerald-50 rounded-lg border bg-white ${project.href === '#' ? 'cursor-default' : 'cursor-pointer'}" ${project.href === '#' ? 'onclick="return false;"' : ''}>
+                <div class="relative">
+                    <div class="aspect-video relative overflow-hidden">
+                      <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                      <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+                    </div>
+                    <div class="absolute top-4 left-4 flex space-x-2">
+                        <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                            project.status === 'Live' ? 'bg-emerald-500 text-white' : 
+                            project.status === 'Enterprise' ? 'bg-slate-100 text-slate-700' : 
+                            'bg-slate-100 text-slate-700'
+                        }">
+                            ${project.status}
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4 flex items-center space-x-1 bg-black/20 backdrop-blur-sm rounded-full px-2 py-1">
+                        <svg class="h-3 w-3 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 24 24">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                        <span class="text-xs text-white">${project.stars}</span>
+                    </div>
+                </div>
+
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold leading-none tracking-tight flex items-center justify-between group-hover:text-emerald-600 transition-colors mb-3">
+                        ${project.title}
+                        ${project.href !== '#' ? `
+                            <svg class="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        ` : ''}
+                    </h3>
+                    <p class="text-slate-600 text-sm mb-4">${project.description}</p>
+                    
+                    <div class="flex flex-wrap gap-2">
+                        ${project.tech.map(tech => `
+                            <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold hover:bg-emerald-50 hover:text-emerald-700 transition-colors border-emerald-100">
+                                ${tech}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </a>
+        `).join('');
+    }
+
+        function renderSkills() {
+            const container = document.getElementById('skills-grid');
+            container.innerHTML = skills.map(skill => `
+                <div class="group">
+                    <div class="bg-white/10 backdrop-blur-sm border border-emerald-400/20 rounded-lg p-4 text-center hover:bg-emerald-800/50 transition-all duration-300 hover:scale-105">
+                        <div class="text-sm font-medium">${skill}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProjects();
+            renderSkills();
+            
+            // Add scroll listener
+            window.addEventListener('scroll', updateNavbar);
+            
+            // Initialize navbar state
+            updateNavbar();
+        });
+
+        // Add parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero-background');
+            if (parallax) {
+                const speed = scrolled * 0.5;
+                parallax.style.transform = `translateY(${speed}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
